@@ -1,0 +1,45 @@
+# Databricks Asset Bundle Configuration
+bundle:
+  name: mlops-demo
+
+# Include configuration files
+include:
+  - resources/*.yml
+
+# Variables that can be used throughout the configuration
+variables:
+  catalog:
+    description: "The catalog name"
+    default: "dev"
+
+# Workspace configuration
+workspace:
+  host: https://your-workspace.cloud.databricks.com
+
+# Targets for different environments
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: "dev"
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: "prod"
+
+# Resources - Notebooks
+resources:
+  notebooks:
+    data_cleaning_notebook:
+      source: notebooks/data_cleaning
+      path: ${workspace.root_path}/notebooks/data_cleaning
+
+    data_transformation_notebook:
+      source: notebooks/data_transformation
+      path: ${workspace.root_path}/notebooks/data_transformation
